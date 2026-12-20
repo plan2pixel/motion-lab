@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14112e" />
+    <title>Motion Lab · CSS animation playground</title>
+    <meta name="description" content="Tweak keyframes, timing and easing, watch it move, and copy the CSS." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="kicker">Motion Lab</p>
+        <h1>Make things move with <span class="grad">CSS</span></h1>
+        <p class="lede">Pick an animation, change the timing and easing, and watch it play. The CSS updates as you go, ready to copy into your own project.</p>
+        <nav class="jump" aria-label="Sections">
+          <a href="#play">1 · Keyframes</a>
+          <a href="#curves">2 · Easing</a>
+          <a href="#hover">3 · Hover effects</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p id="reduced" class="notice" hidden>Your device is set to reduce motion, so nothing here plays until you press Play.</p>
+
+      <section id="play" class="panel">
+        <div class="panel-head">
+          <h2><span class="num">1</span> Keyframe playground</h2>
+          <p>A <code>@keyframes</code> rule says what happens. The <code>animation</code> property says how long, how fast and how often.</p>
+        </div>
+        <div class="play-grid">
+          <div class="stage-col">
+            <div class="stage" id="stage"><div id="target" class="target t-ball" aria-label="Animated element"></div></div>
+            <div class="stage-bar">
+              <div class="seg" role="group" aria-label="What to animate" id="targets"></div>
+              <div class="btns">
+                <button type="button" id="btn-play" class="btn primary">▶ Play</button>
+                <button type="button" id="btn-pause" class="btn">❚❚ Pause</button>
+              </div>
+            </div>
+            <p class="tip" id="tip"></p>
+          </div>
+          <div class="controls">
+            <label class="ctl">Animation
+              <select id="preset"></select>
+            </label>
+            <label class="ctl">Duration <output id="o-duration"></output>
+              <input type="range" id="duration" min="100" max="4000" step="50" />
+            </label>
+            <label class="ctl">Delay <output id="o-delay"></output>
+              <input type="range" id="delay" min="0" max="2000" step="50" />
+            </label>
+            <label class="ctl">Easing
+              <select id="easing"></select>
+            </label>
+            <div class="row2">
+              <label class="ctl">Repeat
+                <select id="iterations">
+                  <option value="1">Once</option><option value="2">2 times</option><option value="3">3 times</option><option value="infinite">Forever</option>
+                </select>
+              </label>
+              <label class="ctl">Direction
+                <select id="direction">
+                  <option value="normal">normal</option><option value="reverse">reverse</option><option value="alternate">alternate</option><option value="alternate-reverse">alternate-reverse</option>
+                </select>
+              </label>
+            </div>
+            <label class="ctl">Fill mode
+              <select id="fill">
+                <option value="none">none (snap back after)</option><option value="forwards">forwards (keep the end)</option><option value="backwards">backwards (start early)</option><option value="both" selected>both</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="code">
+          <div class="code-bar"><span>Your CSS</span><span class="copy-wrap"><span id="copy-msg" role="status"></span><button type="button" class="btn small" data-copy="css-out">Copy</button></span></div>
+          <pre id="css-out"></pre>
+        </div>
+      </section>
+
+      <section id="curves" class="panel">
+        <div class="panel-head">
+          <h2><span class="num">2</span> Easing curves</h2>
+          <p>Easing decides how speed changes over time. Drag the two handles to shape your own <code>cubic-bezier()</code>, then race it against the built-in ones.</p>
+        </div>
+        <div class="ease-grid">
+          <div>
+            <svg id="curve" viewBox="-20 -70 240 340" role="img" aria-label="Easing curve editor. Drag the pink and cyan handles."></svg>
+            <p class="bez"><code id="bez-out"></code></p>
+            <div class="chips" id="bez-presets"></div>
+            <button type="button" id="use-curve" class="btn">Use this curve in the playground ↑</button>
+          </div>
+          <div>
+            <div class="race" id="race"></div>
+            <button type="button" id="btn-race" class="btn primary">🏁 Race!</button>
+            <p class="tip">Every ball takes exactly 1.5 seconds. They all finish together. Only the speed along the way is different.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="hover" class="panel">
+        <div class="panel-head">
+          <h2><span class="num">3</span> Hover effects</h2>
+          <p>A <code>transition</code> animates between two states, like normal and <code>:hover</code>. On a phone, tap and hold.</p>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">Made with AI (Claude) for Tinkerbin. Plain HTML, CSS and TypeScript, no libraries.</footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
